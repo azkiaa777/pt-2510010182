@@ -1,7 +1,6 @@
-// Laboratorium Rekursi: kerangka mengikuti pola Pertemuan 11. main dan menu sudah lengkap; bacaBulat,
-// faktorial, dan jumlahDeret sudah jadi sebagai contoh. Empat fungsi lainnya masih stub (TODO 1 sampai 4):
-// isi masing-masing dengan base case dan recursive case. Sampai selesai, baseline memberi warning
-// unused parameter; itu ukuran kemajuan.
+// Praktikum P12: Laboratorium Rekursi
+// Melengkapi empat fungsi rekursif (pangkat, palindrom, hanoi, cariBiner)
+// dengan base case di awal dan recursive case yang mendekati batas berhenti.
 #include <iostream>
 #include <string>
 
@@ -16,86 +15,89 @@ void hanoi(int n, char dari, char ke, char bantu, int& langkah);
 int cariBiner(const int a[], int kiri, int kanan, int dicari);
 
 int main() {
-    const int JUMLAH = 8;
-    int terurut[JUMLAH] = {3, 8, 15, 21, 27, 34, 42, 50};
+    const int PANJANG_LARIK = 8;
+    int data_urut[PANJANG_LARIK] = {3, 8, 15, 21, 27, 34, 42, 50};
 
-    int pilihan = 0;
+    int menu = -1;
     do {
-        cout << "\n=== Laboratorium Rekursi ===\n";
-        cout << "1. Faktorial dan deret\n";
-        cout << "2. Pangkat\n";
-        cout << "3. Palindrom\n";
-        cout << "4. Menara Hanoi\n";
-        cout << "5. Pencarian biner\n";
-        cout << "0. Selesai\n";
-        pilihan = bacaBulat("Pilihan", 0, 5);
+        cout << "\n--- Menu Laboratorium Rekursi ---\n"
+             << "1. Faktorial & deret\n"
+             << "2. Pangkat\n"
+             << "3. Cek palindrom\n"
+             << "4. Menara Hanoi\n"
+             << "5. Cari biner\n"
+             << "0. Keluar\n";
+        menu = bacaBulat("Pilih menu", 0, 5);
 
-        switch (pilihan) {
+        switch (menu) {
             case 1: {
-                int n = bacaBulat("n (0 sampai 12)", 0, 12);
-                cout << n << "! = " << faktorial(n) << ", 1 + ... + " << n << " = " << jumlahDeret(n) << "\n";
+                int batas = bacaBulat("n (0..12)", 0, 12);
+                cout << "Hasil faktorial : " << faktorial(batas) << "\n"
+                     << "Hasil deret     : " << jumlahDeret(batas) << "\n";
                 break;
             }
             case 2: {
-                int basis = bacaBulat("Basis (1 sampai 9)", 1, 9);
-                int n = bacaBulat("Pangkat (0 sampai 9)", 0, 9);
-                cout << basis << "^" << n << " = " << pangkat(basis, n) << "\n";
+                int angka_dasar = bacaBulat("Basis (1..9)", 1, 9);
+                int eksponen = bacaBulat("Pangkat (0..9)", 0, 9);
+                cout << angka_dasar << "^" << eksponen << " = "
+                     << pangkat(angka_dasar, eksponen) << "\n";
                 break;
             }
             case 3: {
-                string kata;
-                cout << "Kata (tanpa spasi): ";
-                cin >> kata;
-                if (palindrom(kata, 0, kata.length() - 1)) {
-                    cout << kata << " adalah palindrom\n";
-                } else {
-                    cout << kata << " bukan palindrom\n";
-                }
+                string teks;
+                cout << "Masukkan kata (tanpa spasi): ";
+                cin >> teks;
+                bool simetris = teks.empty() ? true : palindrom(teks, 0, static_cast<int>(teks.size()) - 1);
+                cout << teks << (simetris ? " termasuk palindrom\n" : " bukan palindrom\n");
                 break;
             }
             case 4: {
-                int n = bacaBulat("Banyak cakram (1 sampai 8)", 1, 8);
-                int langkah = 0;
-                hanoi(n, 'A', 'C', 'B', langkah);
-                cout << "Total " << langkah << " langkah\n";
+                int jumlah_cakram = bacaBulat("Jumlah cakram (1..8)", 1, 8);
+                int total_gerak = 0;
+                hanoi(jumlah_cakram, 'A', 'C', 'B', total_gerak);
+                cout << "Total " << total_gerak << " langkah\n";
                 break;
             }
             case 5: {
-                cout << "Larik terurut: ";
-                for (int i = 0; i < JUMLAH; i++) {
-                    cout << terurut[i] << " ";
+                cout << "Data terurut:";
+                for (int idx = 0; idx < PANJANG_LARIK; idx++) {
+                    cout << " " << data_urut[idx];
                 }
                 cout << "\n";
-                int dicari = bacaBulat("Angka yang dicari", 0, 99);
-                int posisi = cariBiner(terurut, 0, JUMLAH - 1, dicari);
-                if (posisi == -1) {
-                    cout << dicari << " tidak ada\n";
+                int target = bacaBulat("Nilai dicari", 0, 99);
+                int ketemu_di = cariBiner(data_urut, 0, PANJANG_LARIK - 1, target);
+                if (ketemu_di < 0) {
+                    cout << target << " tidak ditemukan\n";
                 } else {
-                    cout << dicari << " ada di indeks " << posisi << "\n";
+                    cout << target << " berada di indeks " << ketemu_di << "\n";
                 }
                 break;
             }
-            default:
-                cout << "Sampai jumpa.\n";
+            case 0: {
+                cout << "Program selesai.\n";
+                break;
+            }
+            default: {
+                cout << "Opsi tidak valid.\n";
+                break;
+            }
         }
-    } while (pilihan != 0);
+    } while (menu != 0);
+
     return 0;
 }
 
 int bacaBulat(string label, int bawah, int atas) {
-    int n = 0;
+    int nilai = 0;
     cout << label << ": ";
-    cin >> n;
-    while (cin.fail() || n < bawah || n > atas) {
+    while (!(cin >> nilai) || nilai < bawah || nilai > atas) {
         cin.clear();
-        cin.ignore(1000, '\n');
-        cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ". " << label << ": ";
-        cin >> n;
+        cin.ignore(10000, '\n');
+        cout << "Input harus bulat [" << bawah << ".." << atas << "]. " << label << ": ";
     }
-    return n;
+    return nilai;
 }
 
-// Dua contoh yang sudah jadi: pola base case lalu recursive case.
 int faktorial(int n) {
     if (n <= 1) {
         return 1;
@@ -110,16 +112,16 @@ int jumlahDeret(int n) {
     return n + jumlahDeret(n - 1);
 }
 
-// TODO 1: basis^0 = 1 (base case); basis^n = basis * basis^(n-1) (recursive case).
+// TODO 1: pangkat rekursif (basis^0 = 1)
 int pangkat(int basis, int n) {
     if (n == 0) {
         return 1;
     }
-    return basis * pangkat(basis, n - 1);
+    int sisa = pangkat(basis, n - 1);
+    return basis * sisa;
 }
 
-// TODO 2: kiri >= kanan berarti kosong atau satu huruf: palindrom. Kalau s[kiri] != s[kanan]:
-// bukan. Selain itu, jawabannya sama dengan palindrom bagian tengah (kiri + 1, kanan - 1).
+// TODO 2: cek palindrom dari dua ujung ke tengah
 bool palindrom(string s, int kiri, int kanan) {
     if (kiri >= kanan) {
         return true;
@@ -130,31 +132,29 @@ bool palindrom(string s, int kiri, int kanan) {
     return palindrom(s, kiri + 1, kanan - 1);
 }
 
-// TODO 3: n == 0 tidak melakukan apa-apa. Selain itu: pindahkan n-1 cakram dari 'dari' ke
-// 'bantu' (memakai 'ke' sebagai bantu), tambah langkah dan cetak "Langkah k: pindahkan cakram n
-// dari X ke Y", lalu pindahkan n-1 cakram dari 'bantu' ke 'ke' (memakai 'dari' sebagai bantu).
+// TODO 3: Menara Hanoi dengan penghitung langkah lewat referensi
 void hanoi(int n, char dari, char ke, char bantu, int& langkah) {
     if (n == 0) {
         return;
     }
     hanoi(n - 1, dari, bantu, ke, langkah);
-    langkah++;
-    cout << "Langkah " << langkah << ": pindahkan cakram " << n << " dari " << dari << " ke " << ke << "\n";
+    langkah += 1;
+    cout << "Langkah " << langkah << ": pindahkan cakram " << n
+         << " dari " << dari << " ke " << ke << "\n";
     hanoi(n - 1, bantu, ke, dari, langkah);
 }
 
-// TODO 4: kiri > kanan berarti rentang kosong: kembalikan -1. Hitung tengah = (kiri + kanan) / 2.
-// Sama: kembalikan tengah. Lebih kecil: cari di kiri..tengah-1. Lebih besar: tengah+1..kanan.
+// TODO 4: pencarian biner rekursif pada larik terurut menaik
 int cariBiner(const int a[], int kiri, int kanan, int dicari) {
     if (kiri > kanan) {
         return -1;
     }
-    int tengah = (kiri + kanan) / 2;
-    if (a[tengah] == dicari) {
-        return tengah;
+    int mid = kiri + (kanan - kiri) / 2;
+    if (a[mid] == dicari) {
+        return mid;
     }
-    if (dicari < a[tengah]) {
-        return cariBiner(a, kiri, tengah - 1, dicari);
+    if (dicari < a[mid]) {
+        return cariBiner(a, kiri, mid - 1, dicari);
     }
-    return cariBiner(a, tengah + 1, kanan, dicari);
+    return cariBiner(a, mid + 1, kanan, dicari);
 }
