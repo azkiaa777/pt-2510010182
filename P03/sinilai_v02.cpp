@@ -4,48 +4,48 @@
 using namespace std;
 
 int main() {
-
     const double BOBOT_KEHADIRAN = 0.10;
-    const double BOBOT_MINGGUAN = 0.20;
-    const double BOBOT_UTS = 0.30;
-    const double BOBOT_UAS = 0.40;
+    const double BOBOT_MINGGUAN  = 0.45;
+    const double BOBOT_UTS       = 0.25;
+    const double BOBOT_UAS       = 0.20;
 
-    string nama;
-    string npm;
-    double kehadiran = 0;
-    double mingguan = 0;
-    double uts = 0;
-    double uas = 0;
-    double nilai_akhir = 0;
+    string nama_mhs;
+    string npm_mhs;
+    double hadir = 0.0;
+    double nilai_mingguan = 0.0;
+    double nilai_uts = 0.0;
+    double nilai_uas = 0.0;
 
     cout << "=== SiNilai v0.2 ===\n";
     cout << "Nama      : ";
-    getline(cin, nama);
+    getline(cin, nama_mhs);
 
     cout << "NPM       : ";
-    cin >> npm;
+    cin >> npm_mhs;
 
     cout << "Kehadiran : ";
-    cin >> kehadiran;
+    cin >> hadir;
 
     cout << "Mingguan  : ";
-    cin >> mingguan;
+    cin >> nilai_mingguan;
 
     cout << "UTS       : ";
-    cin >> uts;
+    cin >> nilai_uts;
 
     cout << "UAS       : ";
-    cin >> uas;
+    cin >> nilai_uas;
 
-    nilai_akhir = (kehadiran * BOBOT_KEHADIRAN) +
-                  (mingguan * BOBOT_MINGGUAN) +
-                  (uts * BOBOT_UTS) +
-                  (uas * BOBOT_UAS);
+    double nilai_akhir = hadir * BOBOT_KEHADIRAN +
+                         nilai_mingguan * BOBOT_MINGGUAN +
+                         nilai_uts * BOBOT_UTS +
+                         nilai_uas * BOBOT_UAS;
+    double rerata_polos = (hadir + nilai_mingguan + nilai_uts + nilai_uas) / 4.0;
 
     cout << "\n--- Kartu Nilai Mahasiswa ---\n";
-    cout << "Nama        : " << nama << "\n";
-    cout << "NPM         : " << npm << "\n";
-    cout << "Nilai Akhir : " << nilai_akhir << "\n";
+    cout << "Nama         : " << nama_mhs << "\n";
+    cout << "NPM          : " << npm_mhs << "\n";
+    cout << "Nilai Akhir  : " << nilai_akhir << "\n";
+    cout << "Rerata Polos : " << rerata_polos << "\n";
 
     return 0;
 }
